@@ -1,4 +1,4 @@
-export interface FamilyMember {
+export interface FamilyMemberStatus {
   name: string;
   avatarUrl: string;
   status: 'green' | 'yellow' | 'red';
@@ -28,7 +28,7 @@ export interface Alert {
   iconTextColor: string;
 }
 
-export const familyMembers: FamilyMember[] = [
+export const familyMembers: FamilyMemberStatus[] = [
   { name: 'Anika', avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCVX5q9-b0qUPzw9yKmGIb9qAStIntUqRXNhbI0yyv4fD5e69HCBMEDwo6FBNUGQNn-DMV28EedbIgvXzKEQuHVqARc4yJHdiygkSoUWOwdhQ6EBy6yfyWXKKJiGSitcRzghuaU38wcyvaAxvl7QMIPwWBZE8sAmvmQxGh9ro5OfDxOv6tN5TDOC6xHTP-_DOsGTwdSZSnZUAY-ZjDz7GE-UznnJAmU56MKOkRPsRnxKITHMbQRYXVKEnts8vjquJCq2mWcY_-sSAw', status: 'green' },
   { name: 'Raj', avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCjbDwgzIfKCH-NxeaE3lYheLWE4i-x9tbH_0CxqyDpPO432lf2r2cwYniufqHodAr2P3ClLYJabR7Ab1SkMcHnnBPwbmybBTm0IrCszfpu_kdarTO0ObOUa6jA3h9LTju5QKBsEKZnmNTEnbUqc3VoQAh7HY3fHXMVmCX3ILcRFmE7haZNcQCkpJlqtcjVDunsfwOIfC6jiD6h3F0GYutLffVjJbYGwVE4repd5VSdP5rdHbW5L-zTTLCR3vKHr8I9vc5DY36P4co', status: 'yellow' },
   { name: 'Priya', avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBucbO-9quYYWdWfQtXESocF0TbJWL3Yu3hDb2qdlZu8tUh3txZtJTgLbvOXUkQQQzNGYB96LCT8plgr41iFWSyvSQMO224LLvTGKwk_wxG5G6l26H3xzav_9f1MGJyHmMVncttoogTxRhpMY183ZTsmFErWpmGlChyJaefj9i9ofivV8SKFBJEQcV4-jvladGUmgzgHVOxcut2HHCujNnmjM6OGM9y5khOfLoghRJ2o2dlLJ3GgF6jO1jjJ1Ul2V0pDj3-tXgkb6c', status: 'green' },
@@ -52,4 +52,47 @@ export const alerts: Alert[] = [
   { type: 'Medication', person: 'Anika', details: 'Metformin - 10:00 AM', icon: 'medication', iconBgColor: 'bg-status-yellow/20', iconTextColor: 'text-status-yellow' },
   { type: 'Appointment', person: 'Raj', details: 'Dr. Sharma - 2:30 PM', icon: 'calendar_month', iconBgColor: 'bg-primary/20', iconTextColor: 'text-primary' },
   { type: 'High BP Alert', person: 'Mira', details: '145/92 - 8:15 AM', icon: 'warning', iconBgColor: 'bg-status-red/20', iconTextColor: 'text-status-red' },
+];
+
+export interface HealthStatus {
+  metric: string;
+  status: 'green' | 'amber' | 'red';
+}
+
+export interface FamilyMember {
+  name: string;
+  relationship: string;
+  avatarUrl: string;
+  healthStatus: HealthStatus[];
+}
+
+export const familyData: FamilyMember[] = [
+  {
+    name: 'Eleanor Vance',
+    relationship: 'Mother',
+    avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuANhqpexIOxzUWByH6j-ppVYv-fXzKv38Bm8VwY9447MwvK8MdkCLVVdfKAaou3u5Iv6_ibq_DtXDDMaYvu5ATFnoSJ3hyfQYXv77FI47UHbpIRv5R_yhEEnoDnj2O-Cf14y5KnFbfW0TtqpUvT5cQ9W7KiC-o-pWqKVKDKyYkVNjhDn4SzflTSQ3kAwPy_GZCBbCbWXdGw1y-r9En-yCDoCSO-f2YI7XVuIlAFC3uOKQSnTEmIH0wFq1BB9l8TGjooWxYEuWqgUDo',
+    healthStatus: [
+      { metric: 'BP Normal', status: 'green' },
+      { metric: 'Sleep ↓', status: 'amber' },
+      { metric: 'Activity ↑', status: 'green' },
+    ],
+  },
+  {
+    name: 'Marcus Holloway',
+    relationship: 'Son',
+    avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDe3qrjSl2eDEizopgLgd82vZRX1JBKSxI9lSCBv7uZ7zEg_AopLlruiI39Iys-AwbJwLnqT3QXvw3yLECT1AeNKgbhA_z_rE9j7JlTqM0ppQBs_lbnuC1b5uERd4Piv1UuTJgynBS_B0OxoztwZZUwOQOojamXit09UjjTU_20v-N6KsBnRAm76tIzCkU38XnG38XMjbMrZ_j0veh1ohl00N3WR3SDOuFVRQiUc-sYP8IbRVI6y_wOT6bXHiL9R-ZMww14LSkvQrk',
+    healthStatus: [
+      { metric: 'Steps On Track', status: 'green' },
+      { metric: 'Heart Rate Normal', status: 'green' },
+    ],
+  },
+  {
+    name: 'Samuel Chen',
+    relationship: 'Father',
+    avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAFD_j0pYsgyQcg491hyncbRrse-dPvrYkEk9BT6R0qBE-GF2vw401QjaQCuEtIiiOOCoDtKy4TOsslLhS2acXlbwGvq2s2M56n9XoSTROufTSkUEm6fnBDJqto3IQgzoQbpGULB3jxqTtldsySsO9Pa0sUFJuEiZYs5XQjG2BgsAM8GeXlMIITfjNrlpUyUWqRWIaaPCG-PvddQifCLPCIb5VO_LoIXdFjUm_8RmXw5uuOcgH57LUhu293ezy8yjzrFYAQatA1X3Y',
+    healthStatus: [
+      { metric: 'Glucose High !', status: 'red' },
+      { metric: 'Steps On Track', status: 'green' },
+    ],
+  },
 ];

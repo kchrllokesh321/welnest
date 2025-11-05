@@ -10,9 +10,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#13ecc8",
+        primary: "#4A90E2",
         "background-light": "#f6f8f8",
         "background-dark": "#10221f",
+        "green-status": "#7ED321",
+        "amber-status": "#F5A623",
+        "red-status": "#D0021B",
       },
       fontFamily: {
         display: ["Manrope", "sans-serif"],
