@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.gradient-bg {
+  background: linear-gradient(to bottom, #E6E6FA, #E0F7FA);
+}
+
+.dark .gradient-bg {
+  background: linear-gradient(to bottom, #10121a, #101822);
+}
